@@ -19,6 +19,26 @@ export default function ShipInputForm({ inputs, setInputs, onSimulate }) {
                 <h1 className="text-2xl font-light text-white tracking-tight">Vessel Configuration</h1>
                 <p className="text-sm text-gray-500 mt-1">{inputs.voyage.origin} → {inputs.voyage.destination}</p>
             </div>
+            <div className="space-y-3">
+                            <label className="text-xs font-bold text-gray-300 uppercase tracking-wider">Trade Route</label>
+                            <select
+                                value={`${inputs.voyage.origin}-${inputs.voyage.destination}`}
+                                onChange={(e) => {
+                                    const [origin, destination] = e.target.value.split('-');
+                                    handleChange('voyage', 'origin', origin);
+                                    handleChange('voyage', 'destination', destination);
+                                }}
+                                className="w-full px-4 py-3 bg-[#0a0f1e]/80 border border-white/10 rounded-lg text-white focus:border-sky-500 focus:outline-none transition-colors"
+                            >
+                                <option value="Rotterdam-Shanghai">Rotterdam → Shanghai</option>
+                                <option value="Singapore-Rotterdam">Singapore → Rotterdam</option>
+                                <option value="Los Angeles-Tokyo">Los Angeles → Tokyo</option>
+                                <option value="Shanghai-Los Angeles">Shanghai → Los Angeles</option>
+                                <option value="Dubai-New York">Dubai → New York</option>
+                                <option value="Hamburg-Santos">Hamburg → Santos (Brazil)</option>
+                                <option value="Hong Kong-Hamburg">Hong Kong → Hamburg</option>
+                            </select>
+                        </div>
 
             {/* Scrollable Content */}
             <div className="flex-1 overflow-y-auto px-8 py-8 space-y-12 custom-scrollbar">
@@ -241,26 +261,7 @@ export default function ShipInputForm({ inputs, setInputs, onSimulate }) {
                             />
                         </Field>
 
-                        <div className="space-y-3">
-                            <label className="text-xs font-bold text-gray-300 uppercase tracking-wider">Trade Route</label>
-                            <select
-                                value={`${inputs.voyage.origin}-${inputs.voyage.destination}`}
-                                onChange={(e) => {
-                                    const [origin, destination] = e.target.value.split('-');
-                                    handleChange('voyage', 'origin', origin);
-                                    handleChange('voyage', 'destination', destination);
-                                }}
-                                className="w-full px-4 py-3 bg-[#0a0f1e]/80 border border-white/10 rounded-lg text-white focus:border-sky-500 focus:outline-none transition-colors"
-                            >
-                                <option value="Rotterdam-Shanghai">Rotterdam → Shanghai</option>
-                                <option value="Singapore-Rotterdam">Singapore → Rotterdam</option>
-                                <option value="Los Angeles-Tokyo">Los Angeles → Tokyo</option>
-                                <option value="Shanghai-Los Angeles">Shanghai → Los Angeles</option>
-                                <option value="Dubai-New York">Dubai → New York</option>
-                                <option value="Hamburg-Santos">Hamburg → Santos (Brazil)</option>
-                                <option value="Hong Kong-Hamburg">Hong Kong → Hamburg</option>
-                            </select>
-                        </div>
+                        
                     </div>
                 </section>
             </div>

@@ -45,9 +45,10 @@ export default function App() {
         // ... (Leaflet init code remains, simplified here for replacement context) ...
         console.log('[MAP] Initializing...');
         try {
-            const map = L.map(mapContainerRef.current, { center: [20, 50], zoom: 3, zoomControl: false, attributionControl: false });
+            const map = L.map(mapContainerRef.current, { center: [20, 50], zoom: 3, zoomControl: false });
             mapRef.current = map;
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19 }).addTo(map);
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community' }).addTo(map);
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 }).addTo(map);
             layersRef.current = L.layerGroup().addTo(map);
             L.control.zoom({ position: 'bottomright' }).addTo(map);
             setTimeout(() => { map.invalidateSize(); }, 500);
